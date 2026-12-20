@@ -79,15 +79,15 @@ jobs:
       #   所以 **保留** PyQt5-Qt5 5.15.2 自带的 14.26 运行库（已核对：全部 5 个 dll 都不引用 Win8+ API，
       #   导出符号覆盖包内所有引用），不再用 System32 的版本覆盖。
 
-      - name: Ensure clean main.py entry
+      - name: Ensure clean Solotalk.py entry
         shell: pwsh
         run: |
-          if (-not (Test-Path 'main.py')) {
+          if (-not (Test-Path 'Solotalk.py')) {
             $src = Get-ChildItem -Path . -Filter 'SoloTalk*.py' | Select-Object -First 1
             if (-not $src) { throw 'No SoloTalk*.py entry file found in repo.' }
-            Copy-Item $src.FullName 'main.py'
+            Copy-Item $src.FullName 'Solotalk.py'
           }
-          Write-Host "Using entry: $((Resolve-Path 'main.py').Path)"
+          Write-Host "Using entry: $((Resolve-Path 'Solotalk.py').Path)"
 
       - name: Build with PyInstaller (onedir, Win7)
         shell: pwsh
@@ -144,7 +144,7 @@ jobs:
             $sub = $parent.Substring($qtPlugins.Length).Replace($sep, '/')
             $pyiArgs += @('--add-binary', "$($_.FullName);PyQt5/Qt5/plugins/$sub")
           }
-          $pyiArgs += 'main.py'
+          $pyiArgs += 'Solotalk.py'
           pyinstaller @pyiArgs
           if (-not (Test-Path 'build_pyi\SoloTalk\SoloTalk.exe')) {
             throw 'PyInstaller did not produce build_pyi\SoloTalk\SoloTalk.exe'
