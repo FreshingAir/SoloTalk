@@ -1,7 +1,7 @@
 name: Windows 7 Build (PyInstaller, Python 3.8)
 
 # 触发：仅手动运行（Actions → 本工作流 → Run workflow）。
-# 产物：SoloTalk-installer-win7（安装包）+ SoloTalk-portable-win7（免安装目录）
+# 产物：SoloTalk-installer（安装包）+ SoloTalk-portable（免安装目录）
 #
 # Win7 可用的关键约束：
 #   1. Python 必须是 3.8（3.9+ 依赖 Win10 才有的 api-ms-win-core-path-l1-1-0.dll，Win7 直接报错）；
@@ -79,15 +79,15 @@ jobs:
       #   所以 **保留** PyQt5-Qt5 5.15.2 自带的 14.26 运行库（已核对：全部 5 个 dll 都不引用 Win8+ API，
       #   导出符号覆盖包内所有引用），不再用 System32 的版本覆盖。
 
-      - name: Ensure clean Solotalk.py entry
+      - name: Ensure clean SoloTalk.py entry
         shell: pwsh
         run: |
-          if (-not (Test-Path 'Solotalk.py')) {
+          if (-not (Test-Path 'SoloTalk.py')) {
             $src = Get-ChildItem -Path . -Filter 'SoloTalk*.py' | Select-Object -First 1
             if (-not $src) { throw 'No SoloTalk*.py entry file found in repo.' }
-            Copy-Item $src.FullName 'Solotalk.py'
+            Copy-Item $src.FullName 'SoloTalk.py'
           }
-          Write-Host "Using entry: $((Resolve-Path 'Solotalk.py').Path)"
+          Write-Host "Using entry: $((Resolve-Path 'SoloTalk.py').Path)"
 
       - name: Build with PyInstaller (onedir, Win7)
         shell: pwsh
@@ -144,7 +144,7 @@ jobs:
             $sub = $parent.Substring($qtPlugins.Length).Replace($sep, '/')
             $pyiArgs += @('--add-binary', "$($_.FullName);PyQt5/Qt5/plugins/$sub")
           }
-          $pyiArgs += 'Solotalk.py'
+          $pyiArgs += 'SoloTalk.py'
           pyinstaller @pyiArgs
           if (-not (Test-Path 'build_pyi\SoloTalk\SoloTalk.exe')) {
             throw 'PyInstaller did not produce build_pyi\SoloTalk\SoloTalk.exe'
@@ -327,5 +327,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            installer/SoloTalk-Win7-Setup*.exe
+            installer/SoloTalk-Setup*.exe
           draft: true
