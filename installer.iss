@@ -1,28 +1,26 @@
 ﻿; =====================================================================
-;  SoloTalk Zhongkao - Inno Setup installer script
+;  SoloTalk  - Inno Setup installer script
 ;  Run after build_nuitka.bat produces build\main.dist
 ;  Keep this ASCII-safe for the exe paths; Chinese display text only in
 ;  the [Setup]/AppName etc. values. File MUST be UTF-8 with BOM so Inno
 ;  renders Chinese correctly.
 ; =====================================================================
 
-#define MyAppName "SoloTalk 中考版"
+#define MyAppName "SoloTalk"
 #define MyAppVersion "2.8"
 #define MyAppPublisher "SoloTalk"
 #ifndef MyAppExeName
-  #define MyAppExeName "SoloTalkZhongKao.exe"
+  #define MyAppExeName "SoloTalk.exe"
 #endif
 
 ; 应用目录可由构建方覆盖：优先取 /DSrcDir=<路径>（PyInstaller / CI 用），
-; 未指定时自动识别：有 build\main.dist（Nuitka）就用它，否则用 build_pyi\SoloTalkZhongKao（PyInstaller），
+; 未指定时自动识别：有 build\main.dist（Nuitka）就用它，否则用 build_pyi\SoloTalk（PyInstaller），
 ; 都没有则报错提示先构建。
 #ifndef SrcDir
-  #if FileExists("build\main.dist\SoloTalkZhongKao.exe")
+  #if FileExists("build\main.dist\SoloTalk.exe")
     #define SrcDir "build\main.dist"
-  #elif FileExists("build_pyi_win7\SoloTalkZhongKao-Win7\SoloTalkZhongKao-Win7.exe")
-    #define SrcDir "build_pyi_win7\SoloTalkZhongKao-Win7"
-  #elif FileExists("build_pyi\SoloTalkZhongKao\SoloTalkZhongKao.exe")
-    #define SrcDir "build_pyi\SoloTalkZhongKao"
+  #elif FileExists("build_pyi\SoloTalk\SoloTalk.exe")
+    #define SrcDir "build_pyi\SoloTalk"
   #else
     #define SrcDir "build\main.dist"
   #endif
